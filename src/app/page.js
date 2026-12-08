@@ -1,10 +1,8 @@
-import styles from "./page.module.scss";
-
 export default function Home() {
   return (
-    <main className={styles.main}>
+    <main>
       <h1>
-        Portafolio Erick
+        No te cuento lo que sé hacer.
       </h1>
     </main>
   );
