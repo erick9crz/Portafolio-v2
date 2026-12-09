@@ -1,14 +1,15 @@
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.scss";
 
-const archivo = Archivo(
-  { subsets: ['latin'],
-    variable: '--font-archivo'
-  });
-const mono = JetBrains_Mono(
-  { subsets: ['latin'],
-    variable: '--font-jetbrains'
-  });
+const archivo = Archivo({
+  subsets: ['latin'],
+  variable: '--font-archivo'
+});
+
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains'
+});
 
 export const metadata = {
   title: "Erick Carrillo · Front-End Developer",
@@ -17,7 +18,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={archivo.variable + ' ' + mono.variable}>
+    <html lang="es" className={`${archivo.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );
