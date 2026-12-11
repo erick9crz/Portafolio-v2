@@ -1,0 +1,18 @@
+.header {
+	align-items: center;
+	backdrop-filter: blur(14px);
+	background: oklch(0.17 0.014 255 / 0.72);
+	border-block-end: 1px solid oklch(0.28 0.014 255 / 0.7);
+	display: flex;
+	justify-content: space-between;
+	padding: 16px 40px;
+	position: sticky;  z-index: 40;
+	top: 0;
+}
+
+.nav {
+	align-items: center;
+	font-size: 14px;
+	gap: 6px;
+	display: flex;
+}
