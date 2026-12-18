@@ -1,10 +1,15 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import s from './Nav.module.scss';
+import { useActiveSection } from '@/hooks/useActiveSection';
+
+const SECTION_IDS = ['top', 'sobre-mi', 'experiencia', 'stack', 'proyectos'];
+
 
 export default function Nav({ items = [] }) {
 	const [isOpen, setIsOpen] = useState(false);
-
+	const active = useActiveSection(SECTION_IDS);
+	
 	// Referencia al botón Toggle (Permite conservar una referencia directa al botón Toggle sin provocar renderizados adicionales)
 	// Importante colocar ref={toggleRef} al elemento que se hace referencia
 	const toggleRef = useRef(null);
@@ -64,11 +69,22 @@ export default function Nav({ items = [] }) {
 			<div className={`${s.panel} ${isOpen ? s.active : ''}`} id="navigation-menu">
 				<nav className={s.navMenu} aria-label='Navegación principal'>
 					<ul className={s.list}>
-						{items.map((item) => (
-							<li key={item.href}>
-								<a href={item.href} title={item.title} className={s.link} onClick={() => setIsOpen(false)}>{item.label}</a>
-							</li>
-						))}
+						{items.map((item) => {
+							const isActive = active === item.href.replace(/^#/, '');
+							return (
+								<li key={item.href}>
+									<a
+										href={item.href}
+										title={item.title}
+										className={`${s.link} ${isActive ? s.linkActive : ''}`}
+										aria-current={isActive ? 'location' : undefined}
+										onClick={() => setIsOpen(false)}
+									>
+										{item.label}
+									</a>
+								</li>
+							);
+						})}
 					</ul>
 				</nav>
 				<div className={s.actions}>

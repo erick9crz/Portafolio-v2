@@ -1,5 +1,7 @@
 import s from './Header.module.scss';
+import ScrollProgress from '@/components/ScrollProgress/ScrollProgress';
 import Nav from '@/components/Nav/Nav';
+
 
 const navItems = [
 	{ href: '#sobre-mi', label: 'Sobre mí', title:'Ver más sobre mí' },
@@ -13,9 +15,7 @@ export default function Header() {
 	return (
 		<header className={s.header}>
 			<div className="o-container">
-				<div className={s.track}>
-					{/* <div className={s.progress} style={{ width: progress * 100 + '%' }} /> */}
-				</div>
+				<ScrollProgress/>
 				<a className={s.skip} href='#main'>Ir al contenido principal</a>
 				<a href="#top" className={s.brand}>
 					<span className={s.logo}>E</span>
