@@ -1,0 +1,55 @@
+.revelar{
+	opacity: 0;
+	transform: translateY(2.4rem) scale(0.98);
+	filter: blur(0.6rem);
+	transition:
+		opacity 0.7s var(--ease),
+		transform 0.9s var(--ease),
+		filter 0.7s var(--ease);
+}
+
+// escalonar: el contenedor no se anima; cada hijo directo sí, uno tras otro.
+.escalonar > * {
+	opacity: 0;
+	transform: translateY(2.4rem) scale(0.98);
+	filter: blur(0.6rem);
+	transition:
+		opacity 0.7s var(--ease),
+		transform 0.9s var(--ease),
+		filter 0.7s var(--ease);
+}
+
+.escalonar.visible > * {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+
+.visible {
+	opacity: 1;
+	transform: none;
+	filter: none;
+}
+
+
+// Retraso escalonado: el 2.º hijo espera 0.08s, el 3.º 0.16s… hasta el 6.º.
+// Del 7.º en adelante, todos esperan lo mismo, para que una lista larga
+// no tarde demasiado en terminar de aparecer.
+@for $i from 2 through 6 {
+	.escalonar > *:nth-child(#{$i}) {
+		transition-delay: ($i - 1) * 0.08s;
+	}
+}
+
+.escalonar > *:nth-child(n + 7) {
+	transition-delay: 0.48s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.revelar, .escalonar > * {
+		opacity: 1;
+		transform: none;
+		filter: none;
+		transition: none;
+	}
+}

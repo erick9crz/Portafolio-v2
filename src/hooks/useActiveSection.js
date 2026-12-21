@@ -8,16 +8,16 @@ export function useActiveSection(ids) {
 		const elements = ids.map((id) => document.getElementById(id));
 
 		const observer = new IntersectionObserver((entries) => {
-		
 			entries.forEach((entry) => {
+				// Solo nos interesa cuando una sección ENTRA a la franja.
+				// Cuando sale no hacemos nada: la siguiente que entre tomará su lugar.
 				if (entry.isIntersecting) {
 					setActive(entry.target.id);
 				}
-				// console.log(entry.target.id, entry.isIntersecting ? 'entró' : 'salió');
 			});
-		},
-		{ rootMargin: '-40% 0px -55% 0px' }   // ← nuevo: segundo parámetro
-	);
+		},{ rootMargin: '-40% 0px -55% 0px' });
+			//           ↑      ↑    ↑     ↑
+			//         arriba  der  abajo  izq
 
 		elements.forEach((el) => {
 			if (el) observer.observe(el);

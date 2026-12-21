@@ -5,7 +5,6 @@ import { useActiveSection } from '@/hooks/useActiveSection';
 
 const SECTION_IDS = ['top', 'sobre-mi', 'experiencia', 'stack', 'proyectos'];
 
-
 export default function Nav({ items = [] }) {
 	const [isOpen, setIsOpen] = useState(false);
 	const active = useActiveSection(SECTION_IDS);

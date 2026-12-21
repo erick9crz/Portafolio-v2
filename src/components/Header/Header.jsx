@@ -2,7 +2,6 @@ import s from './Header.module.scss';
 import ScrollProgress from '@/components/ScrollProgress/ScrollProgress';
 import Nav from '@/components/Nav/Nav';
 
-
 const navItems = [
 	{ href: '#sobre-mi', label: 'Sobre mí', title:'Ver más sobre mí' },
 	{ href: '#experiencia', label: 'Experiencia', title:'Ver más sobre mi experiencia' },
