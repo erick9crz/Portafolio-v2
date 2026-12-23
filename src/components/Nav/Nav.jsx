@@ -2,8 +2,12 @@
 import { useState, useEffect, useRef } from 'react';
 import s from './Nav.module.scss';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { nav } from '@/data/content';
 
-const SECTION_IDS = ['top', 'sobre-mi', 'experiencia', 'stack', 'proyectos'];
+
+// const SECTION_IDS = ['top', 'sobre-mi', 'experiencia', 'stack', 'proyectos'];
+// Los ... "desempacan" esa lista dentro de la nueva, en lugar de meterla como una lista dentro de otra.
+const SECTION_IDS = ['top', ...nav.map((item) => item.id)];
 
 export default function Nav({ items = [] }) {
 	const [isOpen, setIsOpen] = useState(false);
@@ -69,11 +73,11 @@ export default function Nav({ items = [] }) {
 				<nav className={s.navMenu} aria-label='Navegación principal'>
 					<ul className={s.list}>
 						{items.map((item) => {
-							const isActive = active === item.href.replace(/^#/, '');
+							const isActive = active === item.id;
 							return (
 								<li key={item.href}>
 									<a
-										href={item.href}
+										href={`#${item.id}`}
 										title={item.title}
 										className={`${s.link} ${isActive ? s.linkActive : ''}`}
 										aria-current={isActive ? 'location' : undefined}

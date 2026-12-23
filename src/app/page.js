@@ -1,4 +1,7 @@
 import Revelar from '@/components/Revelar/Revelar';
+import About from "@/components/About/About";
+import Experience from '@/components/Experience/Experience';
+
 
 export default function Home() {
   return (
@@ -13,26 +16,10 @@ export default function Home() {
           </div>
        
       </section>
-      <section id="sobre-mi" style={{minHeight: '100vh'}}>
-          <div className="o-container">
-            <Revelar>
-              <h2>
-                Sobre mi
-              </h2>
-            </Revelar>
-          </div>
-      </section>
+      
+      <About />
 
-      <section id="experiencia" style={{minHeight: '100vh'}}>
-        <div className="o-container">
-          <Revelar escalonar>
-            <h2>Experiencia</h2>
-            <p>Párrafo uno…</p>
-            <p>Párrafo dos…</p>
-            <p>Párrafo tres…</p>
-          </Revelar>
-        </div>
-      </section>
+      <Experience />
 
       <section id="stack" style={{minHeight: '100vh'}}>
         <div className="o-container">

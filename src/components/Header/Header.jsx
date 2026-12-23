@@ -1,13 +1,8 @@
 import s from './Header.module.scss';
 import ScrollProgress from '@/components/ScrollProgress/ScrollProgress';
 import Nav from '@/components/Nav/Nav';
-
-const navItems = [
-	{ href: '#sobre-mi', label: 'Sobre mí', title:'Ver más sobre mí' },
-	{ href: '#experiencia', label: 'Experiencia', title:'Ver más sobre mi experiencia' },
-	{ href: '#stack', label: 'Stack', title:'Ver más sobre mi Stack' },
-	{ href: '#proyectos', label: 'Proyectos', title:'Ver más sobre mis proyectos' }
-];
+import { nav } from '@/data/content';
+ 
 
 export default function Header() {
 
@@ -21,7 +16,7 @@ export default function Header() {
 					<span className={s.brandText}>erick.dev</span>
 				</a>
 
-				<Nav items={navItems} />
+				<Nav items={nav} />
 			</div>
 		</header>
 	);

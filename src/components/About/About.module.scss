@@ -1,0 +1,129 @@
+.about {
+	padding-block: 9.6rem;
+}
+
+.grid {
+	align-items: start;
+	display: grid;
+	gap: 4.8rem;
+
+	@media (min-width: 960px) {
+		gap: 5.6rem;
+		grid-template-columns: 1.1fr 0.9fr;
+	}
+
+	h2 {
+		font-size: clamp(3.2rem, 4vw, 4.4rem);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.08;
+		margin-block-end: 2.6rem;
+		text-wrap: balance;
+	}
+
+	p {
+		color: var(--ink-2);
+		font-size: 1.8rem;
+		line-height: 1.7;
+		margin-block-end: 1.8rem;
+		text-wrap: pretty;
+
+		// El último párrafo, un tono más suave y con más aire antes de la lista.
+		&:last-of-type {
+			color: var(--body);
+			margin-block-end: 3rem;
+		}
+	}
+}
+
+.skills {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+	list-style: none;
+}
+
+.skill {
+	align-items: flex-start;
+	background: var(--bg-2);
+	border: 0.1rem solid var(--line);
+	border-radius: 1.8rem;
+	color: var(--ink-2);
+	display: flex;
+	font-size: 1.55rem;
+	gap: 1.4rem;
+	line-height: 1.55;
+	padding: 1.6rem 2rem;
+}
+
+.arrow {
+	color: var(--accent);
+	font-family: var(--mono);
+	font-size: 1.3rem;
+}
+
+// ── Caja de código ──────────────────────────────────────────
+.config {
+	background: var(--bg-3);
+	border: 0.1rem solid var(--line-2);
+	border-radius: 2.4rem;
+	box-shadow: 0 3rem 7rem -4rem color-mix(in oklch, var(--accent-2) 40%, transparent);
+	overflow: hidden;
+}
+
+.configBar {
+	background: var(--bar);
+	border-block-end: 0.1rem solid var(--line);
+	color: var(--muted);
+	display: flex;
+	font-family: var(--mono);
+	font-size: 1.2rem;
+	justify-content: space-between;
+	padding: 1.2rem 1.8rem;
+}
+
+.saved {
+	color: var(--accent);
+}
+
+.code {
+	// Colores de sintaxis, solo para esta caja.
+	--c-keyword: oklch(0.76 0.13 305);
+	--c-string: oklch(0.86 0.12 80);
+	--c-array: oklch(0.86 0.10 80);
+	--c-boolean: oklch(0.80 0.14 40);
+
+	font-family: var(--mono);
+	font-size: 1.4rem;
+	line-height: 2;
+	overflow-x: auto;
+	padding: 2rem 0 2.2rem;
+}
+
+// Primera y última línea: "export const erick = {" y "};"
+.line {
+	padding-inline: 2.2rem;
+	white-space: pre;
+}
+
+// Cada propiedad, con sangría y un resaltado suave al pasar el mouse.
+.row {
+	padding: 0 2.2rem 0 4.4rem;
+	transition: background 0.2s ease;
+	white-space: pre-wrap;
+
+	&:hover {
+		background: color-mix(in oklch, var(--accent) 8%, transparent);
+	}
+}
+
+.keyword { color: var(--c-keyword); }
+.name    { color: var(--accent-2); }
+.key     { color: var(--accent); }
+.punc    { color: var(--dim); }
+
+// Un color por tipo de valor. Los nombres coinciden con "type" en content.js,
+// así el componente puede usar s[entry.type].
+.string  { color: var(--c-string); }
+.array   { color: var(--c-array); }
+.boolean { color: var(--c-boolean); }
