@@ -1,5 +1,9 @@
 .about {
-	padding-block: 9.6rem;
+	padding-block: 5.6rem;
+
+	@media (min-width: 568px) {
+		padding-block: 9rem;
+	}
 }
 
 .grid {

@@ -1,5 +1,9 @@
 .experience {
-	padding-block: 9.6rem;
+	padding-block: 5.6rem;
+
+	@media (min-width: 568px) {
+		padding-block: 9rem;
+	}
 }
 
 // ── Encabezado de la sección ────────────────────────────────
@@ -17,6 +21,11 @@
 		letter-spacing: -.03em;
 		line-height: 1.08;
 		text-wrap: balance;
+		width: 100%;
+
+		@media (min-width: 568px) {
+			width: auto;
+		}
 	}
 
 	span {

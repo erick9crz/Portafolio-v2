@@ -1,3 +1,4 @@
+// Informacion del menu Nav
 export const nav = [
 	{ id: 'sobre-mi', label: 'Sobre mí', title:'Ver más sobre mí' },
 	{ id: 'experiencia', label: 'Experiencia', title:'Ver más sobre mi experiencia' },
@@ -5,6 +6,7 @@ export const nav = [
 	{ id: 'proyectos', label: 'Proyectos', title:'Ver más sobre mis proyectos' },
 ];
 
+// Informacion de la seccion sobre mi
 export const about = {
 	title: 'Del diseño al navegador, sin perder un pixel en el camino.',
 	paragraphs: [
@@ -29,6 +31,7 @@ export const about = {
 	},
 };
 
+// Informacion de la seccion experiencia
 export const experience = {
 	title: 'Trayectoria',
 	hint: 'clic en cada commit para ver el detalle',
@@ -121,4 +124,19 @@ export const experience = {
 			],
 		},
 	],
+};
+
+// Informacion de la seccion stack
+export const stack = {
+	title: 'Con qué construyo',
+	path: '~/stack/',
+	categories: [
+		{ id: 'frontend', label: 'Front-End', items: ['HTML5', 'CSS3', 'JavaScript ES6+', 'React.js', 'Next.js', 'jQuery', 'Pug'] },
+		{ id: 'estilos', label: 'Estilos y maquetación', items: ['SASS / SCSS', 'Stylus', 'LESS', 'Bootstrap', 'CSS Grid', 'Flexbox', 'Responsive', 'Mobile First', 'Accesibilidad web']},
+		{ id: 'apis', label: 'APIs e integración', items: ['APIs REST', 'Fetch API', 'AJAX', 'JSON']},
+		{ id: 'diseno', label: 'Herramientas y diseño', items: ['Node.js', 'Gulp', 'npm', 'Git', 'GitHub', 'SVN', 'VS Code', 'Figma', 'Adobe XD', 'Photoshop', 'Illustrator', 'WordPress']},
+		{ id: 'rendimiento', label: 'Rendimiento y analítica', items: ['Lighthouse', 'PageSpeed Insights', 'SEO on-page', 'Google Tag Manager', 'Google Analytics']},
+		{ id: 'backend', label: 'Back-End e IA', items: ['PHP', 'Python', 'MySQL', 'SQL Server', 'SQLite', 'Apache Cordova', 'UML', 'MJML', 'Claude', 'ChatGPT']}
+	],
+	aiNote: 'Diseñé una skill personalizada en Claude que convierte referencias de diseño en HTML, estilos y lógica de interacción, con criterios de optimización y manejo responsable de información. Uso Claude y ChatGPT a diario para refactorizar, documentar y depurar, validando cada resultado.',
 };
